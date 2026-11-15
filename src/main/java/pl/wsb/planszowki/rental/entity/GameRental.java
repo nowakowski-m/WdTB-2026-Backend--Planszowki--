@@ -5,17 +5,21 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import pl.wsb.planszowki.account.domain.UserAccount;
+import pl.wsb.planszowki.game.entity.BoardGames;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
  * Wypożyczenie gry: kto, którą grę, na jaki okres, za ile i czy już oddał.
- * Użytkownik i gra wskazani są samymi ID (relacje dojdą na kolejnych zajęciach).
  */
 @Entity
 @Table(name = "game_rentals")
@@ -25,11 +29,15 @@ public class GameRental {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    // wiele wypożyczeń → jedno konto użytkownika (kto wypożycza)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id", nullable = false)
+    private UserAccount userAccount;
 
-    @Column(name = "board_game_id", nullable = false)
-    private Long boardGameId;
+    // wiele wypożyczeń → jedna gra (co jest wypożyczone)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "board_game_id", nullable = false)
+    private BoardGames boardGame;
 
     @Embedded
     private RentalPeriod period;
@@ -53,10 +61,10 @@ public class GameRental {
     protected GameRental() {
     }
 
-    public GameRental(Long userId, Long boardGameId, RentalPeriod period, BigDecimal totalPrice,
+    public GameRental(UserAccount userAccount, BoardGames boardGame, RentalPeriod period, BigDecimal totalPrice,
                       BigDecimal deposit) {
-        this.userId = userId;
-        this.boardGameId = boardGameId;
+        this.userAccount = userAccount;
+        this.boardGame = boardGame;
         this.period = period;
         this.totalPrice = totalPrice;
         this.deposit = deposit;
@@ -71,9 +79,9 @@ public class GameRental {
 
     public Long getId() { return id; }
 
-    public Long getUserId() { return userId; }
+    public UserAccount getUserAccount() { return userAccount; }
 
-    public Long getBoardGameId() { return boardGameId; }
+    public BoardGames getBoardGame() { return boardGame; }
 
     public RentalPeriod getPeriod() { return period; }
 

@@ -56,6 +56,8 @@
     <h3>Zmiany w projekcie</h3>
     <ul>
       <li><b>LAB 01:</b> Nazwa projektu, konta zespołu, wizytówka, zmiana nazwy paczki oraz klasy głównej Application.</li>
+      <li><b>LAB 02:</b> Encje JPA i dane startowe: katalog gier (<code>board_games</code>), dostępność egzemplarzy (<code>game_availability</code>) i wypożyczenia (<code>game_rentals</code>) z okresem wypożyczenia jako <code>@Embedded</code> (<code>RentalPeriod</code>) i statusem jako enum (<code>RentalStatus</code>), dane startowe w <code>data.sql</code>.</li>
+      <li><b>LAB 03:</b> Relacje między tabelami: wydawcy (<code>publishers</code>) i kategorie gier (<code>game_categories</code>), gra → wydawca (@ManyToOne / @OneToMany), gra ↔ kategorie (@ManyToMany, tabela <code>board_game_categories</code>), gra ↔ dostępność (@OneToOne), wypożyczenie → konto użytkownika i gra (@ManyToOne), wszystkie relacje LAZY, repozytorium <code>GameRentalRepository</code> z zapytaniami przez relacje, schemat w <code>SCHEMAT.md</code>.</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>

@@ -2,16 +2,20 @@ package pl.wsb.planszowki.inventory.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import pl.wsb.planszowki.game.entity.BoardGames;
 
 import java.time.LocalDateTime;
 
 /**
  * Dostępność gry: ile sztuk danej gry mamy łącznie i ile jest teraz do wypożyczenia.
- * Gra wskazana jest samym ID (relacja {@code @OneToOne} dojdzie na kolejnych zajęciach).
+ * Każda gra ma dokładnie jeden wiersz dostępności (relacja jeden-do-jednego).
  */
 @Entity
 @Table(name = "game_availability")
@@ -21,8 +25,10 @@ public class GameAvailability {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "board_game_id", nullable = false, unique = true)
-    private Long boardGameId;
+    // jedna gra ↔ jeden wiersz dostępności (kolumna unikalna)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "board_game_id", nullable = false, unique = true)
+    private BoardGames boardGame;
 
     @Column(name = "quantity_total", nullable = false)
     private Integer quantityTotal;
@@ -36,8 +42,8 @@ public class GameAvailability {
     protected GameAvailability() {
     }
 
-    public GameAvailability(Long boardGameId, Integer quantityTotal, Integer quantityAvailable) {
-        this.boardGameId = boardGameId;
+    public GameAvailability(BoardGames boardGame, Integer quantityTotal, Integer quantityAvailable) {
+        this.boardGame = boardGame;
         this.quantityTotal = quantityTotal;
         this.quantityAvailable = quantityAvailable;
         this.updatedAt = LocalDateTime.now();
@@ -45,7 +51,7 @@ public class GameAvailability {
 
     public Long getId() { return id; }
 
-    public Long getBoardGameId() { return boardGameId; }
+    public BoardGames getBoardGame() { return boardGame; }
 
     public Integer getQuantityTotal() { return quantityTotal; }
 
