@@ -1,0 +1,3 @@
+# LAB 05: osoby, które robią laboratorium (po jednym numerze indeksu w linii)
+113459
+112900

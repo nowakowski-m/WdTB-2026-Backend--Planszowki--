@@ -49,6 +49,12 @@ public class GameAvailability {
         this.updatedAt = LocalDateTime.now();
     }
 
+    // jeden egzemplarz mniej do wypożyczenia
+    public void takeOne() {
+        this.quantityAvailable = quantityAvailable - 1;
+        this.updatedAt = LocalDateTime.now();
+    }
+
     public Long getId() { return id; }
 
     public BoardGames getBoardGame() { return boardGame; }
